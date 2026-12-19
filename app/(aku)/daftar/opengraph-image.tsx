@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Pendaftaran MPAB 2026 — PC KMHDI Malang";
+export const alt = "Pendataan MPAB 2026 — PC KMHDI Malang";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -69,7 +69,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", fontSize: 30, fontWeight: 700, color: "#ffffff", marginLeft: 18 }}>PC KMHDI Malang</div>
         </div>
 
-        <div style={{ display: "flex", fontSize: 34, fontWeight: 600, color: "rgba(255,255,255,0.8)", marginTop: 56 }}>Pendaftaran</div>
+        <div style={{ display: "flex", fontSize: 34, fontWeight: 600, color: "rgba(255,255,255,0.8)", marginTop: 56 }}>Pendataan</div>
         <div style={{ display: "flex", fontSize: 108, fontWeight: 800, color: "#fbbf24", letterSpacing: -3, lineHeight: 1.05 }}>MPAB 2026</div>
         <div style={{ display: "flex", width: 120, height: 6, backgroundColor: "#dc2626", borderRadius: 3, marginTop: 30 }} />
         <div style={{ display: "flex", fontSize: 28, color: "rgba(255,255,255,0.82)", marginTop: 26 }}>Masa Penerimaan Anggota Baru</div>

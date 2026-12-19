@@ -11,7 +11,7 @@ export function buildConfirmationEmail({ name, number }: Pick<ConfirmationInput,
   const first = escapeHtml(name.trim().split(/\s+/)[0] || "Sahabat");
   const code = `MPAB-2026-${String(number).padStart(4, "0")}`;
   const logo = `${siteConfig.url}/image/logo-192.png`;
-  const subject = `Pendaftaran MPAB 2026 diterima (${code})`;
+  const subject = `Pendataan MPAB 2026 diterima (${code})`;
 
   const html = `<!doctype html><html lang="id"><body style="margin:0;background:#f1f5f9;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;padding:24px 12px;"><tr><td align="center">
@@ -23,9 +23,9 @@ export function buildConfirmationEmail({ name, number }: Pick<ConfirmationInput,
 </tr></table></td></tr>
 <tr><td style="padding:28px;">
 <p style="margin:0 0 14px;font-size:17px;font-weight:700;">Halo ${first},</p>
-<p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#1e293b;">Terima kasih, pendaftaran MPAB 2026 PC KMHDI Malang kamu sudah kami terima.</p>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#1e293b;">Terima kasih, data MPAB 2026 PC KMHDI Malang kamu sudah kami terima.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background:#fef2f2;border:1px solid #fecaca;border-radius:12px;"><tr><td style="padding:16px 18px;">
-<div style="font-size:12px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:#991b1b;">Nomor pendaftaran</div>
+<div style="font-size:12px;letter-spacing:.5px;text-transform:uppercase;font-weight:700;color:#991b1b;">Nomor pendataan</div>
 <div style="font-size:24px;font-weight:800;color:#0f172a;margin-top:4px;">${escapeHtml(code)}</div></td></tr></table>
 <p style="margin:18px 0 0;font-size:15px;line-height:1.6;color:#1e293b;">Simpan nomor ini. Panitia akan menghubungi kamu lewat nomor HP atau email yang kamu daftarkan untuk informasi tahap berikutnya.</p>
 <p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:#475569;">Kalau kamu tidak merasa mendaftar, abaikan email ini.</p>
@@ -33,7 +33,7 @@ export function buildConfirmationEmail({ name, number }: Pick<ConfirmationInput,
 <tr><td style="padding:16px 28px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">Email otomatis dari ${escapeHtml(siteConfig.name)}. Mohon tidak membalas email ini.</td></tr>
 </table></td></tr></table></body></html>`;
 
-  const text = `Halo ${name.trim().split(/\s+/)[0] || "Sahabat"},\n\nPendaftaran MPAB 2026 PC KMHDI Malang kamu sudah kami terima.\nNomor pendaftaran: ${code}\n\nPanitia akan menghubungi kamu lewat nomor HP atau email yang didaftarkan untuk informasi tahap berikutnya.\n\n${siteConfig.name}`;
+  const text = `Halo ${name.trim().split(/\s+/)[0] || "Sahabat"},\n\nData MPAB 2026 PC KMHDI Malang kamu sudah kami terima.\nNomor pendataan: ${code}\n\nPanitia akan menghubungi kamu lewat nomor HP atau email yang didaftarkan untuk informasi tahap berikutnya.\n\n${siteConfig.name}`;
   return { subject, html, text, code };
 }
 

@@ -2,7 +2,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 
 export type MpabState = { open: boolean; closedMessage: string };
 
-const DEFAULT_CLOSED = "Pendaftaran MPAB 2026 belum dibuka atau sudah ditutup. Pantau terus informasi dari PC KMHDI Malang.";
+const DEFAULT_CLOSED = "Pendataan MPAB 2026 belum dibuka atau sudah ditutup. Pantau terus informasi dari PC KMHDI Malang.";
 
 /**
  * Status buka/tutup pendaftaran. Kalau tabel belum ada (migrasi 040 belum dijalankan), dianggap

@@ -22,9 +22,9 @@ export async function setRegistrationOpenAction(open: boolean): Promise<Result> 
     await requireAdmin();
     await setMpabOpen(open);
     revalidatePath("/admin/mpab");
-    return { ok: true, message: open ? "Pendaftaran dibuka." : "Pendaftaran ditutup." };
+    return { ok: true, message: open ? "Pendataan dibuka." : "Pendataan ditutup." };
   } catch (err) {
-    return { ok: false, error: errorMessage(err, "Gagal mengubah status pendaftaran") };
+    return { ok: false, error: errorMessage(err, "Gagal mengubah status pendataan") };
   }
 }
 

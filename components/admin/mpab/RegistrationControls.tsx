@@ -45,9 +45,9 @@ function SettingsDialog({ isOpen, onClose, message }: { isOpen: boolean; onClose
           </span>
           <div>
             <h2 id="mpab-settings-title" className="text-lg font-extrabold text-slate-900 dark:text-white">
-              Pengaturan Pendaftaran
+              Pengaturan Pendataan
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Pesan ini tampil di formulir saat pendaftaran ditutup.</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Pesan ini tampil di formulir saat pendataan ditutup.</p>
           </div>
         </div>
 
@@ -96,7 +96,7 @@ export function RegistrationControls({ open, message }: { open: boolean; message
           {open ? <Unlock size={20} /> : <Lock size={20} />}
         </span>
         <div>
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">Pendaftaran {open ? "dibuka" : "ditutup"}</h2>
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white">Pendataan {open ? "dibuka" : "ditutup"}</h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">{open ? "Formulir aku.kmhdimalang.org menerima pendaftar." : "Pengunjung hanya melihat pesan penutupan."}</p>
         </div>
       </div>
@@ -106,7 +106,7 @@ export function RegistrationControls({ open, message }: { open: boolean; message
             type="button"
             role="switch"
             aria-checked={open}
-            aria-label="Pendaftaran dibuka"
+            aria-label="Pendataan dibuka"
             onClick={toggle}
             disabled={pending}
             className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-red-500/50 focus-visible:ring-offset-2 disabled:opacity-60 dark:focus-visible:ring-offset-[#161619] ${open ? "bg-emerald-500" : "bg-slate-300 dark:bg-white/15"}`}
@@ -115,7 +115,7 @@ export function RegistrationControls({ open, message }: { open: boolean; message
               {pending && <Loader2 size={12} className="animate-spin text-slate-500" />}
             </span>
           </button>
-        <button type="button" onClick={() => setSettings(true)} aria-label="Pengaturan pendaftaran" title="Pengaturan" className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50 active:scale-95 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5">
+        <button type="button" onClick={() => setSettings(true)} aria-label="Pengaturan pendataan" title="Pengaturan" className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50 active:scale-95 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5">
           <SlidersHorizontal size={18} />
         </button>
       </div>

@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS "MpabSetting" (
 );
 INSERT INTO "MpabSetting" ("key", "value") VALUES
   ('registration_open', 'true'),
-  ('closed_message', 'Pendaftaran MPAB 2026 belum dibuka atau sudah ditutup. Pantau terus informasi dari PC KMHDI Malang.')
+  ('closed_message', 'Pendataan MPAB 2026 belum dibuka atau sudah ditutup. Pantau terus informasi dari PC KMHDI Malang.')
 ON CONFLICT ("key") DO NOTHING;
 
 -- Riwayat tindakan admin yang menyentuh data sensitif (mis. membuka NIK).

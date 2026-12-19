@@ -93,7 +93,7 @@ export default async function MpabAdminPage({ searchParams }: { searchParams: Pr
       )}
       {!isCryptoConfigured() && (
         <Alert variant="error" title="NIK_ENC_KEY belum diisi">
-          Pendaftaran publik ditolak sampai kunci enkripsi NIK diatur di environment (buat dengan <code className="rounded bg-black/5 px-1 dark:bg-white/10">openssl rand -base64 32</code>).
+          Pendataan publik ditolak sampai kunci enkripsi NIK diatur di environment (buat dengan <code className="rounded bg-black/5 px-1 dark:bg-white/10">openssl rand -base64 32</code>).
         </Alert>
       )}
       {!emailReady && <Alert variant="info">Email konfirmasi belum aktif (RESEND_API_KEY / RESEND_FROM kosong). Pendaftar tetap tersimpan; status email akan &ldquo;Menunggu&rdquo;.</Alert>}

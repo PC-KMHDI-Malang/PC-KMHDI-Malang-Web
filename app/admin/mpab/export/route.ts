@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet("Pendaftar MPAB 2026");
   const cols: [string, string, number][] = [
-    ["code", "No. Pendaftaran", 18], ["fullName", "Nama Lengkap", 28], ["nickname", "Panggilan", 14], ["gender", "Jenis Kelamin", 12],
+    ["code", "No. Pendataan", 18], ["fullName", "Nama Lengkap", 28], ["nickname", "Panggilan", 14], ["gender", "Jenis Kelamin", 12],
     ["birthPlace", "Tempat Lahir", 16], ["birthDate", "Tanggal Lahir", 14], ["maritalStatus", "Status Perkawinan", 16],
     ["domicileAddress", "Alamat Domisili", 36], ["ktpAddress", "Alamat KTP", 36], ["phone", "No. HP", 16], ["email", "Email", 28], ["landline", "No. Telpon", 16],
     ["university", "Perguruan Tinggi", 28], ["faculty", "Fakultas", 20], ["major", "Jurusan", 20], ["educationLevel", "Jenjang", 9], ["entryYear", "Tahun Masuk", 11],

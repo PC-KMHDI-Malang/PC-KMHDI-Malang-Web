@@ -300,15 +300,15 @@ export default function MpabStepper({ siteKey }: { siteKey: string }) {
       <div className="animate-pop relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-900/5 sm:p-10 dark:border-white/10 dark:bg-[#111114]" role="status">
         <Confetti />
         <Mascot mood="success" look={{ x: 0, y: -0.3 }} className="relative mx-auto -mt-2 mb-3 w-40 text-slate-900 dark:text-white" />
-        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Pendaftaran Berhasil!</h2>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Terima kasih telah mendaftar MPAB 2026 PC KMHDI Malang.</p>
+        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Pendataan Berhasil!</h2>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">Terima kasih telah mengisi form pendataan MPAB 2026 PC KMHDI Malang.</p>
         {done.number > 0 && (
           <div className="mx-auto mt-6 max-w-xs rounded-2xl border border-red-100 bg-gradient-to-br from-red-50 to-rose-50 px-5 py-4 dark:border-rose-900/30 dark:from-[#1a1214] dark:to-[#1a1214]">
-            <div className="text-[11px] font-bold uppercase tracking-widest text-red-700 dark:text-rose-400">Nomor pendaftaran</div>
+            <div className="text-[11px] font-bold uppercase tracking-widest text-red-700 dark:text-rose-400">Nomor pendataan</div>
             <div className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">{code}</div>
             <button
               type="button"
-              onClick={() => navigator.clipboard?.writeText(code).then(() => toast.success("Nomor pendaftaran disalin"), () => toast.error("Gagal menyalin"))}
+              onClick={() => navigator.clipboard?.writeText(code).then(() => toast.success("Nomor pendataan disalin"), () => toast.error("Gagal menyalin"))}
               className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:underline dark:text-rose-400"
             >
               <Copy size={13} /> Salin nomor
@@ -465,7 +465,7 @@ export default function MpabStepper({ siteKey }: { siteKey: string }) {
         </div>
 
         {/* Penanda langkah */}
-        <ol className="mb-8 flex items-start" aria-label="Langkah pendaftaran">
+        <ol className="mb-8 flex items-start" aria-label="Langkah pendataan">
           {STEPS.map((s, i) => {
             const n = i + 1;
             const state = n < step ? "done" : n === step ? "active" : "todo";
@@ -501,7 +501,7 @@ export default function MpabStepper({ siteKey }: { siteKey: string }) {
         <div className="mb-6" />
 
         {errors.form && (
-          <Alert variant="error" title="Pendaftaran belum terkirim" className="mb-5">
+          <Alert variant="error" title="Data belum terkirim" className="mb-5">
             {errors.form}
           </Alert>
         )}
@@ -668,7 +668,7 @@ export default function MpabStepper({ siteKey }: { siteKey: string }) {
           ) : (
             <button type="submit" disabled={sending} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-red-600/25 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60">
               {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-              {sending ? "Mengirim…" : "Kirim Pendaftaran"}
+              {sending ? "Mengirim…" : "Kirim Data"}
             </button>
           )}
         </div>
