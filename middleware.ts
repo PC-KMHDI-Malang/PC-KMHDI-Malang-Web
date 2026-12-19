@@ -1,6 +1,6 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { auth } from "@/lib/auth";
-import { APP_URL, isAppHost, isAppPath, isSiteHost } from "@/lib/appHost";
+import { AKU_URL, APP_URL, isAkuHost, isAppHost, isAppPath, isSiteHost } from "@/lib/appHost";
 import { siteConfig } from "@/lib/site";
 
 // Halaman yang wajib login — pemeriksaannya tetap lewat authorized() di lib/auth.ts, sama seperti
@@ -18,6 +18,18 @@ export default async function middleware(request: NextRequest, event: NextFetchE
   // Nama domain dibaca dari header (bukan nextUrl): di sebagian lingkungan nextUrl selalu berisi
   // host internal server, sedangkan header Host / x-forwarded-host berisi domain yang dibuka pengunjung.
   const hostname = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? request.nextUrl.hostname).split(",")[0].trim().split(":")[0].toLowerCase();
+
+  // aku.kmhdimalang.org hanya melayani formulir pendaftaran MPAB: "/" menampilkan /daftar, dan
+  // path lain dikembalikan ke "/". (Aset statis & /api sudah dikecualikan oleh matcher.)
+  if (AKU_URL && isAkuHost(hostname)) {
+    if (pathname === "/") return NextResponse.rewrite(new URL("/daftar", request.url));
+    if (pathname !== "/daftar") return NextResponse.redirect(new URL("/", AKU_URL), 307);
+    return NextResponse.next();
+  }
+  // Domain lain yang membuka /daftar → dialihkan ke domain pendaftaran resminya.
+  if (AKU_URL && (pathname === "/daftar" || pathname.startsWith("/daftar/"))) {
+    return NextResponse.redirect(new URL(`${pathname}${search}`, AKU_URL), 307);
+  }
 
   // Pemisahan domain (lihat lib/appHost.ts) — hanya aktif kalau NEXT_PUBLIC_APP_URL diisi.
   if (APP_URL) {

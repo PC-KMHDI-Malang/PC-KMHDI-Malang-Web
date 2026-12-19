@@ -54,3 +54,7 @@ export const KAS_QRIS_BUCKET = "kas-qris";
 
 // Logo bank per rekening, diunggah bendahara (Kelola Kas → Pengaturan). Publik, seperti QRIS.
 export const KAS_BANK_LOGO_BUCKET = "kas-logos";
+
+// Foto pendaftar MPAB (aku.kmhdimalang.org). Diunggah calon anggota TANPA login, berisi wajah
+// orang, jadi disimpan di bucket R2 privat dan hanya dibuka admin lewat signed URL.
+export const MPAB_PHOTO_BUCKET = "mpab-photos";

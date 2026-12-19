@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, BookOpen, Image as ImageIcon, Users, KeyRound, FileText, Network, BarChart3, Handshake, Megaphone } from "lucide-react";
+import { LayoutDashboard, BookOpen, Image as ImageIcon, Users, KeyRound, FileText, Network, BarChart3, Handshake, Megaphone, ClipboardList } from "lucide-react";
 
 interface SidebarNavProps {
   role: string;
@@ -29,14 +29,19 @@ export function SidebarNav({ role }: SidebarNavProps) {
           { href: "/admin/ebooks", label: "Manajemen Ebook", icon: BookOpen },
           { href: "/admin/gallery", label: "Manajemen Galeri", icon: ImageIcon },
           { href: "/admin/news", label: "Manajemen Artikel", icon: FileText },
-          ...(role === "ADMIN" ? [{ href: "/admin/users", label: "Manajemen User", icon: Users }] : []),
+          ...(role === "ADMIN"
+            ? [
+                { href: "/admin/mpab", label: "Pendaftar MPAB", icon: ClipboardList },
+                { href: "/admin/users", label: "Manajemen User", icon: Users },
+              ]
+            : []),
           { href: "/admin/profile", label: "Ganti Password", icon: KeyRound },
         ];
 
   return (
     <nav className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2">
       {links.map((link) => {
-        const isActive = pathname === link.href;
+        const isActive = pathname === link.href || (link.href !== "/admin" && pathname.startsWith(`${link.href}/`));
         const Icon = link.icon;
 
         return (

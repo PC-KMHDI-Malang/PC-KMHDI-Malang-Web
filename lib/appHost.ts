@@ -54,3 +54,13 @@ export function appUrl(path: string): string {
 export function siteUrl(path: string): string {
   return APP_URL ? `${siteConfig.url}${path}` : path;
 }
+
+// Domain pendaftaran MPAB (mis. "https://aku.kmhdimalang.org"). Berdiri sendiri: halamannya
+// app/(aku)/daftar, tanpa navbar/footer situs publik. Kalau kosong (localhost / preview),
+// formulirnya tetap bisa dibuka di path /daftar pada domain mana pun.
+export const AKU_URL = isPreview ? "" : (process.env.NEXT_PUBLIC_AKU_URL ?? "").replace(/\/+$/, "");
+export const AKU_HOST = hostOf(AKU_URL);
+
+export function isAkuHost(hostname: string): boolean {
+  return !!AKU_HOST && hostname === AKU_HOST;
+}
