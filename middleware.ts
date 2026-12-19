@@ -23,7 +23,10 @@ export default async function middleware(request: NextRequest, event: NextFetchE
   // path lain dikembalikan ke "/". (Aset statis & /api sudah dikecualikan oleh matcher.)
   if (AKU_URL && isAkuHost(hostname)) {
     if (pathname === "/") return NextResponse.rewrite(new URL("/daftar", request.url));
-    if (pathname !== "/daftar") return NextResponse.redirect(new URL("/", AKU_URL), 307);
+    // Alamat resmi cukup "aku.kmhdimalang.org" tanpa "/daftar" (hanya untuk membuka halaman, bukan kiriman formulir).
+    if (pathname === "/daftar" && (request.method === "GET" || request.method === "HEAD")) return NextResponse.redirect(new URL(`/${search}`, AKU_URL), 308);
+    // /daftar/* tetap dilayani: di situ ada gambar pratinjau tautan (opengraph-image).
+    if (pathname !== "/daftar" && !pathname.startsWith("/daftar/")) return NextResponse.redirect(new URL("/", AKU_URL), 307);
     return NextResponse.next();
   }
   // Domain lain yang membuka /daftar → dialihkan ke domain pendaftaran resminya.

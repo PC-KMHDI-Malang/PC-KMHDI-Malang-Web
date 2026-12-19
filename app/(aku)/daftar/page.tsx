@@ -5,16 +5,24 @@ import { CalendarClock, ShieldCheck } from "lucide-react";
 import { Mascot } from "@/components/mpab/Mascot";
 import MpabStepper from "@/components/mpab/MpabStepper";
 import { ThemeSwitch } from "@/components/mpab/ThemeSwitch";
+import { AKU_URL } from "@/lib/appHost";
 import { getMpabState } from "@/lib/mpab/settings";
 import { siteConfig } from "@/lib/site";
 
 // Status buka/tutup dibaca langsung dari database dan tidak boleh di-cache.
 export const dynamic = "force-dynamic";
 
+const TITLE = "Pendaftaran MPAB 2026 | PC KMHDI Malang";
+const DESCRIPTION = "Formulir pendaftaran Masa Penerimaan Anggota Baru (MPAB) 2026 PC KMHDI Malang.";
+
 export const metadata: Metadata = {
+  // Tautan gambar pratinjau harus mengarah ke domain pendaftaran (bukan domain utama dari layout root).
+  metadataBase: new URL(AKU_URL || siteConfig.url),
   title: "Form Pendaftaran MPAB 2026",
-  description: "Formulir pendaftaran MPAB 2026 PC KMHDI Malang.",
+  description: DESCRIPTION,
   robots: { index: false, follow: false },
+  openGraph: { type: "website", locale: siteConfig.locale, siteName: siteConfig.name, title: TITLE, description: DESCRIPTION, url: "/" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
 export default async function DaftarPage() {

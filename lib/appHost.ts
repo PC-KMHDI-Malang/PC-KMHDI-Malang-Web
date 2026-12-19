@@ -58,7 +58,11 @@ export function siteUrl(path: string): string {
 // Domain pendaftaran MPAB (mis. "https://aku.kmhdimalang.org"). Berdiri sendiri: halamannya
 // app/(aku)/daftar, tanpa navbar/footer situs publik. Kalau kosong (localhost / preview),
 // formulirnya tetap bisa dibuka di path /daftar pada domain mana pun.
-export const AKU_URL = isPreview ? "" : (process.env.NEXT_PUBLIC_AKU_URL ?? "").replace(/\/+$/, "");
+// Di produksi Vercel, kalau env belum diisi, otomatis https://aku.kmhdimalang.org (supaya lupa
+// mengisi env tidak membuat tautan & gambar pratinjau jatuh ke /daftar di domain utama).
+const isProduction = (process.env.NEXT_PUBLIC_VERCEL_ENV ?? process.env.VERCEL_ENV) === "production";
+const DEFAULT_AKU_URL = "https://aku.kmhdimalang.org";
+export const AKU_URL = isPreview ? "" : (process.env.NEXT_PUBLIC_AKU_URL ?? (isProduction ? DEFAULT_AKU_URL : "")).replace(/\/+$/, "");
 export const AKU_HOST = hostOf(AKU_URL);
 
 export function isAkuHost(hostname: string): boolean {
