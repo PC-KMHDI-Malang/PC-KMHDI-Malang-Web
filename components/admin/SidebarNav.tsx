@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, BookOpen, Image as ImageIcon, Users, KeyRound, FileText, Network, BarChart3, Handshake, Megaphone, ClipboardList } from "lucide-react";
+import { LayoutDashboard, BookOpen, Image as ImageIcon, Users, KeyRound, FileText, Network, BarChart3, Handshake, Megaphone, ClipboardList, Link2 } from "lucide-react";
 
 interface SidebarNavProps {
   role: string;
@@ -32,6 +32,7 @@ export function SidebarNav({ role }: SidebarNavProps) {
           ...(role === "ADMIN"
             ? [
                 { href: "/admin/mpab", label: "Pendaftar MPAB", icon: ClipboardList },
+                { href: "/admin/link", label: "Tautan Pendek", icon: Link2 },
                 { href: "/admin/users", label: "Manajemen User", icon: Users },
               ]
             : []),

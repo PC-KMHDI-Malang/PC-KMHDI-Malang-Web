@@ -451,8 +451,10 @@ export default function MpabStepper({ siteKey }: { siteKey: string }) {
   return (
     <form onSubmit={submit} onFocusCapture={onFocusCapture} onBlurCapture={() => setFocusMood("idle")} noValidate className="rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 dark:border-white/10 dark:bg-[#111114] dark:shadow-black/30">
       {/* Bilah kemajuan */}
-      <div className="h-1.5 overflow-hidden rounded-t-3xl bg-slate-100 dark:bg-white/5" aria-hidden>
-        <div className="h-full rounded-r-full bg-gradient-to-r from-red-600 to-rose-500 transition-[width] duration-500 ease-out" style={{ width: `${(step / STEPS.length) * 100}%` }} />
+      <div className="px-5 pt-5 sm:px-8 sm:pt-7" aria-hidden>
+        <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/5">
+          <div className="h-full rounded-full bg-gradient-to-r from-red-600 to-rose-500 transition-[width] duration-500 ease-out" style={{ width: `${(step / STEPS.length) * 100}%` }} />
+        </div>
       </div>
 
       <div className="p-5 sm:p-8">

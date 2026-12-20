@@ -1,3 +1,4 @@
+import { shortLinkCodeExists } from "@/lib/shortlinkStore";
 import { supabaseAdmin } from "@/lib/supabase";
 
 // Artikel berita hidup di root ("/nama-artikel", bukan "/berita/nama-artikel") supaya URL-nya
@@ -6,7 +7,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 // rute statis atas rute dinamis ([slug]) kalau namanya sama persis, jadi artikel dengan slug ini
 // akan "hilang" secara diam-diam (tidak error, cuma tidak pernah bisa dibuka) — makanya dicegah
 // dari awal saat slug dibuat, bukan dibiarkan baru ketahuan setelah admin publish.
-const RESERVED_SLUGS = new Set(["admin", "api", "login", "berita", "e-book", "galeri", "mitra", "profil", "profile", "program", "informasi-akun", "sitemap.xml", "robots.txt", "opengraph-image", "favicon.ico"]);
+const RESERVED_SLUGS = new Set(["admin", "api", "login", "berita", "e-book", "galeri", "mitra", "profil", "profile", "program", "informasi-akun", "sitemap.xml", "robots.txt", "opengraph-image", "favicon.ico", "shortner", "s"]);
 
 function slugify(text: string): string {
   return text
@@ -25,7 +26,8 @@ export async function generateUniqueNewsSlug(title: string, excludeId?: string):
   let suffix = 2;
 
   while (true) {
-    if (!RESERVED_SLUGS.has(candidate)) {
+    // Kode tautan pendek (/shortner) hidup di root juga, jadi slug artikel tidak boleh sama dengannya.
+    if (!RESERVED_SLUGS.has(candidate) && !(await shortLinkCodeExists(candidate))) {
       let query = supabaseAdmin.from("News").select("id").eq("slug", candidate);
       if (excludeId) query = query.neq("id", excludeId);
       const { data } = await query.maybeSingle();

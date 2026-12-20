@@ -5,11 +5,23 @@
 
 export type MascotMood = "idle" | "typing" | "cover" | "error" | "success" | "sleep";
 
+// Bentuk lengan per ekspresi. Ditulis juga sebagai atribut `d` (bukan hanya lewat CSS `d: path()` di
+// globals.css) karena Safari/iOS tidak mendukung properti CSS `d` — tanpa ini lengan diam di posisi
+// awal sementara tangannya pindah, jadi terlihat terputus di ponsel. Browser yang mendukung CSS `d`
+// tetap memakai CSS-nya (nilainya sama) sehingga perpindahannya halus.
+const ARMS: Record<string, { l: string; r: string }> = {
+  rest: { l: "M60 160 C44 172 40 188 44 202", r: "M140 160 C156 172 160 188 156 202" },
+  idle: { l: "M60 160 C44 172 40 188 44 202", r: "M140 160 C157 150 163 134 161 119" },
+  cover: { l: "M60 160 C50 140 58 112 80 96", r: "M140 160 C150 140 142 112 120 96" },
+  success: { l: "M60 160 C38 152 30 128 36 108", r: "M140 160 C162 152 170 128 164 108" },
+};
+
 const SKIN = "#fdd9b5";
 const INK = "#7c2d12";
 
 export function Mascot({ mood = "idle", look = { x: 0, y: 0 }, className = "" }: { mood?: MascotMood; look?: { x: number; y: number }; className?: string }) {
   const sleeping = mood === "sleep";
+  const arms = ARMS[mood] ?? ARMS.rest;
   const pupil = { transform: `translate(${look.x * 3.5}px, ${look.y * 3}px)` };
 
   return (
@@ -89,9 +101,9 @@ export function Mascot({ mood = "idle", look = { x: 0, y: 0 }, className = "" }:
 
         {/* lengan & tangan (bentuk/posisinya diatur CSS menurut mood) */}
         <g className="mascot-limbs">
-          <path className="arm arm-l" d="M60 160 C44 172 40 188 44 202" />
+          <path className="arm arm-l" d={arms.l} />
           <g className="arm-r-g">
-            <path className="arm arm-r" d="M140 160 C156 172 160 188 156 202" />
+            <path className="arm arm-r" d={arms.r} />
           </g>
           <circle className="hand hand-l" r="10" fill={SKIN} />
           <g className="hand-r-g">

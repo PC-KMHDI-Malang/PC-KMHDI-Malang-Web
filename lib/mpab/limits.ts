@@ -82,6 +82,20 @@ export async function allowCheck(ip: string | null): Promise<boolean> {
   }
 }
 
+/** Pembatas pembuatan tautan pendek (/shortner): maksimal LINK_MAX_PER_IP (default 10) per IP per jam. */
+export async function checkLinkAttempt(ip: string | null): Promise<boolean> {
+  if (!ip) return true;
+  try {
+    const ipHash = hashIp(ip);
+    const n = await count((q) => q.eq("ipHash", ipHash).eq("kind", "link").gte("createdAt", since(HOUR)));
+    if (n >= intEnv("LINK_MAX_PER_IP", 10)) return false;
+    await supabaseAdmin.from("MpabAttempt").insert({ ipHash, kind: "link", ok: true });
+    return true;
+  } catch {
+    return true;
+  }
+}
+
 /** Verifikasi token Cloudflare Turnstile. Tanpa TURNSTILE_SECRET_KEY, pemeriksaan dilewati. */
 export async function turnstileOk(token: string | null, ip: string | null): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;

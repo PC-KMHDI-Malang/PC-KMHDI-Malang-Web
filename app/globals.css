@@ -391,6 +391,7 @@ ins.adsbygoogle[data-ad-status="unfilled"],
 /* ---------- Maskot pendaftaran MPAB (components/mpab/Mascot.tsx) ---------- */
 /* Bentuk lengan & posisi tangan per ekspresi. Sengaja di luar blok reduced-motion: posisinya
    tetap harus benar, hanya transisi/animasinya yang dimatikan. */
+.mascot { overflow: visible; }
 .mascot .arm {
   fill: none;
   stroke: #dc2626;
@@ -431,6 +432,10 @@ ins.adsbygoogle[data-ad-status="unfilled"],
 @media (prefers-reduced-motion: no-preference) {
   .mascot .arm { transition: d 0.35s cubic-bezier(0.34, 1.3, 0.64, 1); }
   .mascot .hand { transition: transform 0.35s cubic-bezier(0.34, 1.3, 0.64, 1); }
+  /* Tanpa dukungan CSS `d` (Safari/iOS) lengan berpindah seketika; tangan jangan "meluncur" sendiri. */
+  @supports not (d: path("M0 0")) {
+    .mascot .hand { transition: none; }
+  }
   .mascot .mascot-pupil { transition: transform 0.18s ease-out; }
 
   .mascot-bob { animation: mascot-bob 3.2s ease-in-out infinite; }

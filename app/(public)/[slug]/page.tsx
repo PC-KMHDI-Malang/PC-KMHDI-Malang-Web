@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { ArrowLeft, CalendarDays, User as UserIcon, Tag, Share2, Eye } from "lucide-react";
 import { supabaseAdmin } from "@/lib/supabase";
+import { findActiveShortLinkCode } from "@/lib/shortlinkStore";
 import { EbookShareBar } from "@/components/ui/EbookShareBar";
 import { ReadingProgressBar } from "@/components/ui/ReadingProgressBar";
 import { ViewCounter } from "@/components/ui/ViewCounter";
@@ -83,6 +84,9 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
     // lihat lib/legacyNewsSlugs.ts — supaya link yang sudah sempat dibagikan tidak 404.
     const newSlug = legacyNewsSlugs[slug];
     if (newSlug) permanentRedirect(`/${newSlug}`);
+    // Bukan artikel: mungkin tautan pendek (lihat /shortner). Redirect lewat route tanpa cache
+    // supaya klik terhitung walau halaman ini di-cache.
+    if (await findActiveShortLinkCode(slug)) redirect(`/api/go/${slug}`);
     notFound();
   }
 
