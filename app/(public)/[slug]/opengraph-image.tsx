@@ -2,10 +2,11 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { supabaseAdmin } from "@/lib/supabase";
+import { toJpegResponse } from "@/lib/ogJpeg";
 
 export const alt = "Cover Berita PC KMHDI Malang";
 export const size = { width: 1080, height: 1080 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 // Admin mengunggah cover berita sebagai landscape (pas untuk banner di halaman artikel —
 // lihat gambar cover di page.tsx), tapi WhatsApp menampilkan link preview sebagai kartu besar
@@ -21,7 +22,7 @@ export default async function BeritaOpengraphImage({ params }: { params: Promise
     // sama seperti yang dipakai halaman lain yang tidak punya gambarnya sendiri.
     const logo = await readFile(join(process.cwd(), "public", "image", "logo-512.png"));
     const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-    return new ImageResponse(
+    return toJpegResponse(new ImageResponse(
       (
         <div
           style={{
@@ -38,10 +39,10 @@ export default async function BeritaOpengraphImage({ params }: { params: Promise
         </div>
       ),
       size,
-    );
+    ));
   }
 
-  return new ImageResponse(
+  return toJpegResponse(new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", backgroundColor: "#0a0a0a" }}>
         {/* Crop tengah otomatis oleh objectFit: "cover" di kanvas persegi — sama seperti CSS object-cover. */}
@@ -49,5 +50,5 @@ export default async function BeritaOpengraphImage({ params }: { params: Promise
       </div>
     ),
     size,
-  );
+  ));
 }

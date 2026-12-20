@@ -2,10 +2,11 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { supabaseAdmin } from "@/lib/supabase";
+import { toJpegResponse } from "@/lib/ogJpeg";
 
 export const alt = "Cover e-Book PC KMHDI Malang";
 export const size = { width: 1080, height: 1080 };
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 
 // Sama seperti berita/[slug]/opengraph-image.tsx: cover e-book biasanya portrait (rasio buku),
 // bukan persegi — kalau ditaut langsung sebagai og:image, WhatsApp menampilkannya sebagai
@@ -18,7 +19,7 @@ export default async function BukuOpengraphImage({ params }: { params: Promise<{
   if (!ebook?.coverImage) {
     const logo = await readFile(join(process.cwd(), "public", "image", "logo-512.png"));
     const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-    return new ImageResponse(
+    return toJpegResponse(new ImageResponse(
       (
         <div
           style={{
@@ -35,10 +36,10 @@ export default async function BukuOpengraphImage({ params }: { params: Promise<{
         </div>
       ),
       size,
-    );
+    ));
   }
 
-  return new ImageResponse(
+  return toJpegResponse(new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", backgroundColor: "#0a0a0a" }}>
         {/* Cover buku portrait di-blur & diperbesar sebagai latar, supaya sisi kiri-kanan yang
@@ -48,5 +49,5 @@ export default async function BukuOpengraphImage({ params }: { params: Promise<{
       </div>
     ),
     size,
-  );
+  ));
 }
