@@ -3,9 +3,12 @@
 import { revalidatePath } from "next/cache";
 
 import { requireAdmin } from "@/lib/guard";
-import { decryptText } from "@/lib/mpab/crypto";
+import { decryptText, encryptText, nikIndex } from "@/lib/mpab/crypto";
 import { sendRegistrationEmail } from "@/lib/mpab/email";
-import { deleteRegistrantPhoto } from "@/lib/mpab/photo";
+import { cleanSocialId, normalizePhone } from "@/lib/mpab/format";
+import { nikMatches, parseNik } from "@/lib/mpab/nik";
+import { editSchema, fieldErrors } from "@/lib/mpab/schema";
+import { deleteRegistrantPhoto, PhotoError, saveRegistrantPhoto } from "@/lib/mpab/photo";
 import { setMpabClosedMessage, setMpabOpen } from "@/lib/mpab/settings";
 import { errorMessage } from "@/lib/errors";
 import { supabaseAdmin } from "@/lib/supabase";
@@ -66,6 +69,112 @@ export async function resendEmailAction(id: string): Promise<Result> {
     return res.ok ? { ok: true, message: "Email terkirim." } : { ok: false, error: res.error ?? "Gagal mengirim email" };
   } catch (err) {
     return { ok: false, error: errorMessage(err, "Gagal mengirim email") };
+  }
+}
+
+export type UpdateResult = { ok: true; message?: string } | { ok: false; error: string; fieldErrors?: Record<string, string> };
+
+/** Ubah data pendaftar. NIK kosong = tidak diubah. Foto tidak ikut diubah di sini. */
+export async function updateRegistrantAction(id: string, values: Record<string, unknown>): Promise<UpdateResult> {
+  try {
+    const session = await requireAdmin();
+    if (!isUuid(id)) return { ok: false, error: "ID tidak valid" };
+
+    const errors = fieldErrors(editSchema, values);
+    if (Object.keys(errors).length) return { ok: false, error: "Periksa kembali isian yang bertanda merah", fieldErrors: errors };
+    const p = editSchema.parse(values);
+
+    const { data: current } = await supabaseAdmin.from("MpabRegistrant").select("id, nikEnc, gender, birthDate, email").eq("id", id).maybeSingle();
+    if (!current) return { ok: false, error: "Pendaftar tidak ditemukan" };
+
+    const patch: Record<string, unknown> = {
+      fullName: p.fullName,
+      nickname: p.nickname,
+      gender: p.gender,
+      birthPlace: p.birthPlace,
+      birthDate: p.birthDate,
+      maritalStatus: p.maritalStatus,
+      domicileAddress: p.domicileAddress,
+      ktpAddress: p.ktpAddress,
+      phone: normalizePhone(p.phone),
+      email: p.email,
+      landline: normalizePhone(p.landline),
+      university: p.university,
+      faculty: p.faculty,
+      major: p.major,
+      educationLevel: p.educationLevel,
+      entryYear: Number(p.entryYear),
+      hobby: p.hobby,
+      orgExperience: p.orgExperience,
+      motivation: p.motivation,
+      facebookId: cleanSocialId(p.facebookId),
+      instagramId: cleanSocialId(p.instagramId),
+      emergencyName: p.emergencyName,
+      emergencyPhone: normalizePhone(p.emergencyPhone),
+    };
+
+    // NIK efektif: yang baru kalau diisi, kalau tidak yang lama (didekripsi) — dipakai menghitung ulang penanda ketidakcocokan.
+    let nik = p.nik;
+    if (nik) {
+      const dup = await supabaseAdmin.from("MpabRegistrant").select("id").eq("nikHash", nikIndex(nik)).neq("id", id).limit(1);
+      if (dup.data?.length) return { ok: false, error: "NIK ini sudah dipakai pendaftar lain", fieldErrors: { nik: "NIK ini sudah terdaftar" } };
+      patch.nikEnc = encryptText(nik);
+      patch.nikHash = nikIndex(nik);
+      patch.nikLast4 = nik.slice(-4);
+    } else {
+      nik = decryptText(current.nikEnc);
+    }
+    patch.nikMismatch = parseNik(nik).ok && !nikMatches(nik, p.gender, p.birthDate);
+
+    if (p.email !== String(current.email).toLowerCase()) {
+      const dup = await supabaseAdmin.from("MpabRegistrant").select("id").eq("email", p.email).neq("id", id).limit(1);
+      if (dup.data?.length) return { ok: false, error: "Email ini sudah dipakai pendaftar lain", fieldErrors: { email: "Email ini sudah terdaftar" } };
+    }
+
+    const { error } = await supabaseAdmin.from("MpabRegistrant").update(patch).eq("id", id);
+    if (error) {
+      if (error.code === "23505") return { ok: false, error: "NIK atau email sudah dipakai pendaftar lain" };
+      throw error;
+    }
+    await supabaseAdmin.from("MpabAudit").insert({ action: p.nik ? "EDIT_WITH_NIK" : "EDIT", registrantId: id, actorEmail: session.user.email ?? null });
+    revalidatePath("/admin/mpab");
+    revalidatePath(`/admin/mpab/${id}`);
+    return { ok: true, message: "Data pendaftar diperbarui." };
+  } catch (err) {
+    return { ok: false, error: errorMessage(err, "Gagal menyimpan perubahan") };
+  }
+}
+
+/** Ganti foto pendaftar. Foto lama dihapus setelah yang baru tersimpan. */
+export async function replaceRegistrantPhotoAction(id: string, formData: FormData): Promise<Result> {
+  try {
+    const session = await requireAdmin();
+    if (!isUuid(id)) return { ok: false, error: "ID tidak valid" };
+    const photo = formData.get("photo");
+    if (!(photo instanceof File) || photo.size === 0) return { ok: false, error: "Pilih file foto terlebih dahulu" };
+
+    const { data } = await supabaseAdmin.from("MpabRegistrant").select("photoUrl").eq("id", id).maybeSingle();
+    if (!data) return { ok: false, error: "Pendaftar tidak ditemukan" };
+
+    let photoUrl: string;
+    try {
+      photoUrl = await saveRegistrantPhoto(photo);
+    } catch (err) {
+      if (err instanceof PhotoError) return { ok: false, error: err.code === "size" ? "Ukuran foto maksimal 2 MB" : "Foto harus berformat JPG, PNG, atau WebP" };
+      throw err;
+    }
+
+    const { error } = await supabaseAdmin.from("MpabRegistrant").update({ photoUrl }).eq("id", id);
+    if (error) {
+      await deleteRegistrantPhoto(photoUrl);
+      throw error;
+    }
+    await deleteRegistrantPhoto(data.photoUrl);
+    await supabaseAdmin.from("MpabAudit").insert({ action: "REPLACE_PHOTO", registrantId: id, actorEmail: session.user.email ?? null });
+    revalidatePath(`/admin/mpab/${id}`);
+    return { ok: true, message: "Foto diperbarui." };
+  } catch (err) {
+    return { ok: false, error: errorMessage(err, "Gagal mengganti foto") };
   }
 }
 

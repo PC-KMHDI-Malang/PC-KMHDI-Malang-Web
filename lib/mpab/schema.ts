@@ -80,6 +80,14 @@ export const registerSchema = z.object({
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 
+/** Skema edit oleh admin: sama dengan pendaftaran, tanpa persetujuan; NIK boleh kosong (= tidak diubah). */
+export const editSchema = z.object({
+  ...registerSchema.shape,
+  nik: z.union([z.literal(""), step1Schema.shape.nik]),
+}).omit({ consent: true });
+
+export type EditInput = z.infer<typeof editSchema>;
+
 export const STEP_SCHEMAS = [step1Schema, step2Schema, step3Schema, step4Schema, consentSchema] as const;
 
 /** Nomor step (1–5) tempat tiap field berada — dipakai untuk melompat ke step yang bermasalah. */

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, Loader2, Mail, MessageCircle, Trash2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, Mail, MessageCircle, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { deleteRegistrantAction, resendEmailAction, revealNikAction } from "@/app/admin/mpab/actions";
@@ -69,6 +70,9 @@ export function RegistrantActions({ id, name, phone }: { id: string; name: strin
           <MessageCircle size={15} /> WhatsApp
         </a>
       )}
+      <Link href={`/admin/mpab/${id}/edit`} className={`${btn} border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5`}>
+        <Pencil size={15} /> Edit data
+      </Link>
       <button type="button" onClick={resend} disabled={pending} className={`${btn} border-slate-200 text-slate-700 hover:bg-slate-50 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5`}>
         {pending && !confirm ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />} Kirim ulang email
       </button>

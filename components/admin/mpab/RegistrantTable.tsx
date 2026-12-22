@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronRight, Trash2, X } from "lucide-react";
+import { ChevronRight, Pencil, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { deleteRegistrantsAction } from "@/app/admin/mpab/actions";
@@ -106,7 +106,7 @@ export function RegistrantTable({ rows }: { rows: Row[] }) {
               <th className="px-3 py-3">Kontak</th>
               <th className="px-3 py-3">Email</th>
               <th className="px-3 py-3">Daftar</th>
-              <th className="w-24 px-3 py-3 text-right">Aksi</th>
+              <th className="w-32 px-3 py-3 text-right">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-white/5">
@@ -155,6 +155,9 @@ export function RegistrantTable({ rows }: { rows: Row[] }) {
                     <button type="button" onClick={() => setConfirm([r.id])} aria-label={`Hapus ${r.fullName}`} className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10">
                       <Trash2 size={16} />
                     </button>
+                    <Link href={`/admin/mpab/${r.id}/edit`} aria-label={`Edit ${r.fullName}`} className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10">
+                      <Pencil size={16} />
+                    </Link>
                     <Link href={`/admin/mpab/${r.id}`} aria-label={`Lihat detail ${r.fullName}`} className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/10">
                       <ChevronRight size={18} />
                     </Link>
